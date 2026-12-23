@@ -1,15 +1,24 @@
 #include <stdio.h>
-
-int f(int a, int b)
+/* 組み合わせの数を再帰的に計算する関数 */
+int combination(int total, int select)
 {
-    if (b == 0 || b == a) return 1;
-    return f(a - 1, b - 1) + f(a - 1, b);
+    /* 0個選ぶ場合、またはすべて選ぶ場合は1を返す */
+    if (select == 0 || select == total)
+    {
+        return 1;
+    }
+    /* それ以外の場合は再帰呼び出しで計算する */
+    return combination(total - 1, select - 1)
+         + combination(total - 1, select);
 }
 
 int main(void)
 {
-    int x, y;
-    if (scanf("%d %d", &x, &y) != 2) return 0;
-    printf("%d\n", f(x, y));
+    int total, select;
+    if (scanf("%d %d", &total, &select) != 2)
+    {
+        return 0;
+    }
+    printf("%d\n", combination(total, select));
     return 0;
 }
